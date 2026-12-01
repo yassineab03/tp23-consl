@@ -1,0 +1,30 @@
+spring:
+  application:
+    name: SERVICE-CLIENT        # identifiant logique du service dans Consul
+  cloud:
+    consul:
+      host: localhost           # agent Consul (docker compose, port 8500)
+      port: 8500
+      discovery:
+        enabled: true
+        register: true
+        prefer-ip-address: true                 # Consul (dans Docker) appelle l'IP du PC
+        instance-id: ${spring.application.name}:${server.port}
+        health-check-path: /actuator/health     # check HTTP Consul -> passing / critical
+        health-check-interval: 10s
+  datasource:
+    # Enonce : jdbc:mysql://localhost:3309/Micro_ClientDB -> ici MySQL XAMPP sur 3306
+    url: jdbc:mysql://localhost:3306/clientservicedb?createDatabaseIfNotExist=true
+    username: root
+    password: ""
+    driver-class-name: com.mysql.cj.jdbc.Driver
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
+
+server:
+  port: 8088                    # port de l'enonce (avant migration : 8081)
